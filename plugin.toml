@@ -1,0 +1,31 @@
+id = "markdown-tools"
+name = "Markdown Tools"
+version = "0.1.0"
+description = "Number and unnumber Markdown headings from the editor context menu."
+authors = ["yz"]
+engines.openidea = "^1.26"
+wasm = "dist/plugin.wasm"
+activation = ["on-command:*"]
+
+[capabilities]
+required = ["editor.read", "editor.write"]
+
+[[contributes.commands]]
+id = "number-headings"
+title = "Number Headings"
+category = "Markdown"
+
+[[contributes.commands]]
+id = "remove-heading-numbers"
+title = "Remove Heading Numbers"
+category = "Markdown"
+
+[[contributes.menus]]
+menu = "editor.context"
+command = "number-headings"
+when = "editorLangId == markdown"
+
+[[contributes.menus]]
+menu = "editor.context"
+command = "remove-heading-numbers"
+when = "editorLangId == markdown"
